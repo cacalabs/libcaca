@@ -320,7 +320,7 @@ static ssize_t import_caca(caca_canvas_t *cv, void const *data, size_t size)
     if(size < 4 + control_size + data_size)
         return 0;
 
-    if(control_size < 16 + frames * 32)
+    if((size_t) control_size < 16 + (size_t) frames * 32)
     {
         debug("caca import error: control size %u < expected %u",
               (unsigned int)control_size, 16 + frames * 32);
@@ -341,7 +341,7 @@ static ssize_t import_caca(caca_canvas_t *cv, void const *data, size_t size)
         y = (int32_t)sscanu32(buf + 4 + 16 + f * 32 + 20);
         handlex = (int32_t)sscanu32(buf + 4 + 16 + f * 32 + 24);
         handley = (int32_t)sscanu32(buf + 4 + 16 + f * 32 + 28);
-        expected_size += width * height * 8;
+        expected_size += (size_t) width * (size_t) height * 8;
         if(-handlex < xmin)
             xmin = -handlex;
         if(-handley < ymin)
