@@ -106,7 +106,8 @@ ssize_t caca_import_canvas_from_memory(caca_canvas_t *cv, void const *data,
         for (i = j = k = 0; i < len; i += 2)
         {
             j += (str[i] == ' ');
-            k += (str[i + 1] == ' ');
+            if (i + 1 < len)
+                k += (str[i + 1] == ' ');
         }
 
         if (j > 10 && j > len / 40 && k < 10)
